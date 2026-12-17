@@ -25,7 +25,11 @@ class CartController extends Controller
                 ]);
         }
 
-        return view('shop.pages.addToCart', compact('items'));
+        $total = $items->sum(
+            fn (array $item) => $item['product']->price * $item['quantity']
+        );
+
+        return view('shop.pages.addToCart', compact('items', 'total'));
     }
 
     public function add(int $id)

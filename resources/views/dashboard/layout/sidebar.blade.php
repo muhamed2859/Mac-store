@@ -66,6 +66,12 @@
             <span class="text">Product</span>
           </a>
         </li>
+
+        <li class="nav-item nav-item-has-children">
+          <a href="{{ route('order.index') }}">
+            <span class="text">Order</span>
+          </a>
+        </li>
       </ul>
     </nav>
 

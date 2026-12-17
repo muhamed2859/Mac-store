@@ -2,8 +2,10 @@
 
 use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CartController;
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ShopController;
 use App\Http\Middleware\Auth;
@@ -25,16 +27,16 @@ Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
 Route::post('/cart/{product}', [CartController::class, 'store'])->name('cart.store');
 Route::patch('/cart/{product}', [CartController::class, 'update'])->name('cart.update');
 Route::delete('/cart/{product}', [CartController::class, 'destroy'])->name('cart.destroy');
+Route::post('/orders', [OrderController::class, 'store'])->name('orders.store');
 Route::get("contact" , [ShopController::class , 'contact'])->name('shop.contact');
 
 
 Route::middleware(Auth::class)->prefix('dashboard')->group(function(){
-Route::get('/', function () {
-    return view('dashboard.pages.index');
-})->name('dashboard.index');
+Route::get('/', [DashboardController::class, 'index'])->name('dashboard.index');
 
 Route::resource("admin" , AdminController::class );
 Route::resource("category" , CategoryController::class);
+Route::get('order', [OrderController::class, 'index'])->name('order.index');
 Route::resource("product" , ProductController::class);
 
 });

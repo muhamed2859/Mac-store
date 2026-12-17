@@ -43,6 +43,16 @@
                 <h3 class="small-title">Shopping cart</h3>
                 <p>Shopping cart-Checkout-Order complete</p>
             </div>
+            @if (session('success'))
+                <div class="col-md-12 alert alert-success" role="status">{{ session('success') }}</div>
+            @endif
+            @if ($errors->any())
+                <div class="col-md-12 alert alert-danger" role="alert">
+                    @foreach ($errors->all() as $error)
+                        <p class="mb-0">{{ $error }}</p>
+                    @endforeach
+                </div>
+            @endif
             <div class="col-md-12">
                 <div class="wishlist">
                     <div class="col-md-4 col-sm-4 text-center">
@@ -115,6 +125,38 @@
                     <a href="{{ route('shop.index') }}" class="btn btn-common">Continue Shopping</a>
                 </div>
             @endforelse
+
+            @if ($items->isNotEmpty())
+                <div class="col-md-12 mt-30">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h4>Delivery details</h4>
+                            <form action="{{ route('orders.store') }}" method="POST">
+                                @csrf
+                                <div class="form-group mb-15">
+                                    <label for="customer_name">Full name</label>
+                                    <input id="customer_name" name="customer_name" type="text" class="form-control" value="{{ old('customer_name') }}" required maxlength="255">
+                                </div>
+                                <div class="form-group mb-15">
+                                    <label for="phone">Phone number</label>
+                                    <input id="phone" name="phone" type="tel" class="form-control" value="{{ old('phone') }}" required maxlength="30">
+                                </div>
+                                <div class="form-group mb-15">
+                                    <label for="address">Delivery address</label>
+                                    <textarea id="address" name="address" class="form-control" rows="3" required maxlength="2000">{{ old('address') }}</textarea>
+                                </div>
+                                <button type="submit" class="btn btn-common">Place order</button>
+                            </form>
+                        </div>
+                        <div class="col-md-6 text-right">
+                            <h4>Order summary</h4>
+                            <p>Total: <strong>$ {{ number_format($total, 2) }}</strong></p>
+                            <p>Payment: Cash on delivery</p>
+                            <p>Your order will be listed as pending until it is processed.</p>
+                        </div>
+                    </div>
+                </div>
+            @endif
 
         </div>
     </div>

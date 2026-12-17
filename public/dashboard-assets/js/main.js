@@ -99,37 +99,18 @@
   // =========== theme change
   const lightThemeButton = document.querySelector('.lightThemeButton')
   const darkThemeButton = document.querySelector('.darkThemeButton')
-  const logo = document.querySelector('.navbar-logo img')
 
-  // Check if the user has a saved theme preference
-  const savedTheme = localStorage.getItem('theme')
-  if (savedTheme === 'dark') {
-    document.body.classList.add('darkTheme')
-    darkThemeButton.classList.add('active')
-    lightThemeButton.classList.remove('active')
-    logo.src = 'assets/images/logo/logo-white.svg'
-  } else {
-    document.body.classList.remove('darkTheme')
-    lightThemeButton.classList.add('active')
-    darkThemeButton.classList.remove('active')
-    logo.src = 'assets/images/logo/logo.svg'
+  function applyTheme(isDark) {
+    document.body.classList.toggle('darkTheme', isDark)
+    darkThemeButton.classList.toggle('active', isDark)
+    lightThemeButton.classList.toggle('active', !isDark)
+    localStorage.setItem('theme', isDark ? 'dark' : 'light')
   }
 
-  darkThemeButton.addEventListener('click', () => {
-    document.body.classList.add('darkTheme')
-    localStorage.setItem('theme', 'dark') // Save theme preference
-    darkThemeButton.classList.add('active')
-    lightThemeButton.classList.remove('active')
-    logo.src = 'assets/images/logo/logo-white.svg'
-  })
+  applyTheme(localStorage.getItem('theme') === 'dark')
 
-  lightThemeButton.addEventListener('click', () => {
-    document.body.classList.remove('darkTheme')
-    localStorage.setItem('theme', 'light') // Save theme preference
-    lightThemeButton.classList.add('active')
-    darkThemeButton.classList.remove('active')
-    logo.src = 'assets/images/logo/logo.svg'
-  })
+  darkThemeButton.addEventListener('click', () => applyTheme(true))
+  lightThemeButton.addEventListener('click', () => applyTheme(false))
 
   // Enabling bootstrap tooltips
   const tooltipTriggerList = document.querySelectorAll(

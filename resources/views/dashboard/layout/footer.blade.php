@@ -88,6 +88,7 @@
 
   <script>
     // ======== jvectormap activation
+    if (document.querySelector("#map")) {
     var markers = [
       { name: "Egypt", coords: [26.8206, 30.8025] },
       { name: "Russia", coords: [61.524, 105.3188] },
@@ -133,9 +134,12 @@
         },
       },
     });
+    }
+
     // ====== calendar activation
     document.addEventListener("DOMContentLoaded", function () {
       var calendarMiniEl = document.getElementById("calendar-mini");
+      if (!calendarMiniEl) return;
       var calendarMini = new FullCalendar.Calendar(calendarMiniEl, {
         initialView: "dayGridMonth",
         headerToolbar: {
@@ -146,32 +150,19 @@
     });
 
     // =========== chart one start
+    if (document.getElementById("Chart1")) {
+    const dashboardChartData = window.dashboardChartData;
     const ctx1 = document.getElementById("Chart1").getContext("2d");
     const chart1 = new Chart(ctx1, {
       type: "line",
       data: {
-        labels: [
-          "Jan",
-          "Fab",
-          "Mar",
-          "Apr",
-          "May",
-          "Jun",
-          "Jul",
-          "Aug",
-          "Sep",
-          "Oct",
-          "Nov",
-          "Dec",
-        ],
+        labels: dashboardChartData.monthLabels,
         datasets: [
           {
-            label: "",
+            label: "Products added",
             backgroundColor: "transparent",
             borderColor: "#365CF5",
-            data: [
-              600, 800, 750, 880, 940, 880, 900, 770, 920, 890, 976, 1100,
-            ],
+            data: dashboardChartData.monthlyProductAdditions,
             pointBackgroundColor: "transparent",
             pointHoverBackgroundColor: "#365CF5",
             pointBorderColor: "transparent",
@@ -242,8 +233,6 @@
             },
             ticks: {
               padding: 35,
-              max: 1200,
-              min: 500,
             },
           },
           x: {
@@ -266,30 +255,15 @@
     const chart2 = new Chart(ctx2, {
       type: "bar",
       data: {
-        labels: [
-          "Jan",
-          "Fab",
-          "Mar",
-          "Apr",
-          "May",
-          "Jun",
-          "Jul",
-          "Aug",
-          "Sep",
-          "Oct",
-          "Nov",
-          "Dec",
-        ],
+        labels: dashboardChartData.categoryLabels,
         datasets: [
           {
-            label: "",
+            label: "Units in stock",
             backgroundColor: "#365CF5",
             borderRadius: 30,
             barThickness: 6,
             maxBarThickness: 8,
-            data: [
-              600, 700, 1000, 700, 650, 800, 690, 740, 720, 1120, 876, 900,
-            ],
+            data: dashboardChartData.stockByCategory,
           },
         ],
       },
@@ -349,8 +323,6 @@
             },
             ticks: {
               padding: 35,
-              max: 1200,
-              min: 0,
             },
           },
           x: {
@@ -383,26 +355,13 @@
     const chart3 = new Chart(ctx3, {
       type: "line",
       data: {
-        labels: [
-          "Jan",
-          "Feb",
-          "Mar",
-          "Apr",
-          "May",
-          "Jun",
-          "Jul",
-          "Aug",
-          "Sep",
-          "Oct",
-          "Nov",
-          "Dec",
-        ],
+        labels: dashboardChartData.monthLabels,
         datasets: [
           {
-            label: "Revenue",
+            label: "Products added",
             backgroundColor: "transparent",
             borderColor: "#365CF5",
-            data: [80, 120, 110, 100, 130, 150, 115, 145, 140, 130, 160, 210],
+            data: dashboardChartData.monthlyProductAdditions,
             pointBackgroundColor: "transparent",
             pointHoverBackgroundColor: "#365CF5",
             pointBorderColor: "transparent",
@@ -415,32 +374,14 @@
             tension: 0.4,
           },
           {
-            label: "Profit",
+            label: "Products updated",
             backgroundColor: "transparent",
             borderColor: "#9b51e0",
-            data: [
-              120, 160, 150, 140, 165, 210, 135, 155, 170, 140, 130, 200,
-            ],
+            data: dashboardChartData.monthlyProductUpdates,
             pointBackgroundColor: "transparent",
             pointHoverBackgroundColor: "#9b51e0",
             pointBorderColor: "transparent",
             pointHoverBorderColor: "#9b51e0",
-            pointHoverBorderWidth: 3,
-            pointBorderWidth: 5,
-            pointRadius: 5,
-            pointHoverRadius: 8,
-            fill: false,
-            tension: 0.4,
-          },
-          {
-            label: "Order",
-            backgroundColor: "transparent",
-            borderColor: "#f2994a",
-            data: [180, 110, 140, 135, 100, 90, 145, 115, 100, 110, 115, 150],
-            pointBackgroundColor: "transparent",
-            pointHoverBackgroundColor: "#f2994a",
-            pointBorderColor: "transparent",
-            pointHoverBorderColor: "#f2994a",
             pointHoverBorderWidth: 3,
             pointBorderWidth: 5,
             pointRadius: 5,
@@ -503,8 +444,6 @@
             ticks: {
               padding: 35,
             },
-            max: 350,
-            min: 50,
           },
           x: {
             grid: {
@@ -527,27 +466,17 @@
     const chart4 = new Chart(ctx4, {
       type: "bar",
       data: {
-        labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+        labels: dashboardChartData.stockLabels,
         datasets: [
           {
-            label: "",
+            label: "Products",
             backgroundColor: "#365CF5",
             borderColor: "transparent",
             borderRadius: 20,
             borderWidth: 5,
             barThickness: 20,
             maxBarThickness: 20,
-            data: [600, 700, 1000, 700, 650, 800],
-          },
-          {
-            label: "",
-            backgroundColor: "#d50100",
-            borderColor: "transparent",
-            borderRadius: 20,
-            borderWidth: 5,
-            barThickness: 20,
-            maxBarThickness: 20,
-            data: [690, 740, 720, 1120, 876, 900],
+            data: dashboardChartData.stockCounts,
           },
         ],
       },
@@ -595,8 +524,6 @@
             },
             ticks: {
               padding: 35,
-              max: 1200,
-              min: 0,
             },
           },
           x: {
@@ -675,6 +602,7 @@
     lightThemeButton.addEventListener('click', () => {
       applyThemeColors(lightThemeColors);
     });
+    }
   </script>
 </body>
 
